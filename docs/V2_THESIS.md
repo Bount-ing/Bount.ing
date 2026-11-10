@@ -153,9 +153,8 @@ Revenue model under Path B (all invoiceable as autónomo via OCE):
 
 ## Cross-references
 
-- Full project notes & history: [miam-knowledge-base/docs/life/works/projects/bount-ing.md](../../Miam/miam-knowledge-base/docs/life/works/projects/bount-ing.md)
-- v0 calibration set: [miam-knowledge-base/bounties.yaml](../../Miam/miam-knowledge-base/bounties.yaml)
+- v0 calibration set: a hand-weighted `bounties.yaml`, maintained outside this repo until the v0.5 multi-maintainer check
 - Live decisions: [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)
 - v1 process (claim-based, dissolved): [PROCESS.md](PROCESS.md)
 - v1 tests (Stripe Connect / GitHub OAuth, archival): [TESTS.md](TESTS.md)
-- 2024 v1 terms (archival, not binding — SL dissolved): `/home/mia/Downloads/Bount.ing-terms-2025-02-04.pdf`
+- 2024 v1 terms (archival, not binding — SL dissolved): PDF dated 2025-02-04, not tracked in this repo
