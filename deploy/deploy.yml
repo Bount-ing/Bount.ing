@@ -6,7 +6,7 @@
 # Both files stay outside the repository. The inventory names the box in a
 # `box` group. The vars file sets:
 #   controller_name, controller_tax_id, contact_email   shown on /privacy
-#   resend_key, mail_from                               sign-in code mail
+#   mail_from, resend_key                               sign-in code mail (no key: sign-in off)
 # Only committed code ships: the release is `git archive HEAD`.
 - name: Deploy Bount.ing
   hosts: box
@@ -23,15 +23,18 @@
     caddy_container: suelomio-caddy-1
     sites_dir: /opt/suelomio/caddy/sites
   tasks:
-    - name: Every setting is present (sign-in needs mail, privacy needs an operator)
+    - name: Every required setting is present (privacy needs an operator, mail needs a sender)
       ansible.builtin.assert:
         that:
           - controller_name | default('') | length > 0
           - contact_email | default('') | length > 0
-          - resend_key | default('') | length > 0
           - mail_from | default('') | length > 0
-        fail_msg: The vars file needs controller_name, contact_email, resend_key and mail_from.
-      no_log: true
+        fail_msg: The vars file needs controller_name, contact_email and mail_from.
+
+    - name: Without a Resend key the site runs but nobody can sign in
+      when: resend_key | default('') | length == 0
+      ansible.builtin.debug:
+        msg: "resend_key is empty: sign-in answers 'not available' until it is set and the playbook runs again."
 
     - name: Refuse to ship uncommitted changes
       delegate_to: localhost
@@ -91,7 +94,7 @@
         - { key: CONTROLLER_NAME, value: "{{ controller_name }}" }
         - { key: CONTROLLER_TAX_ID, value: "{{ controller_tax_id | default('') }}" }
         - { key: CONTACT_EMAIL, value: "{{ contact_email }}" }
-        - { key: BOUNTING_RESEND_KEY, value: "{{ resend_key }}" }
+        - { key: BOUNTING_RESEND_KEY, value: "{{ resend_key | default('') }}" }
         - { key: BOUNTING_MAIL_FROM, value: "\"{{ mail_from }}\"" }
       no_log: true
 
