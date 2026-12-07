@@ -1,0 +1,31 @@
+# bount.ing site file, imported by the box's Caddy from caddy/sites/.
+# Written there by deploy/deploy.yml; edit it here, never on the box.
+
+www.bount.ing {
+	redir https://bount.ing{uri} permanent
+}
+
+bount.ing {
+	encode gzip zstd
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy bounting-api:8091
+	}
+
+	handle {
+		reverse_proxy bounting-web:3000
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

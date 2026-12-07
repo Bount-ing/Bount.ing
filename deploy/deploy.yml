@@ -1,0 +1,163 @@
+# Deploy Bount.ing to the shared box.
+#
+#   BOUNTING_DEPLOY_VARS=<vars file> \
+#   ansible-playbook -i <inventory file> deploy/deploy.yml
+#
+# Both files stay outside the repository. The inventory names the box in a
+# `box` group. The vars file sets:
+#   controller_name, controller_tax_id, contact_email   shown on /privacy
+#   resend_key, mail_from                               sign-in code mail
+# Only committed code ships: the release is `git archive HEAD`.
+- name: Deploy Bount.ing
+  hosts: box
+  gather_facts: false
+  vars_files:
+    - "{{ lookup('ansible.builtin.env', 'BOUNTING_DEPLOY_VARS') }}"
+  vars:
+    app_root: /opt/bounting
+    repo_root: "{{ playbook_dir }}/.."
+    sha: "{{ lookup('ansible.builtin.pipe', 'git -C ' ~ repo_root ~ ' rev-parse --short HEAD') }}"
+    release: "{{ app_root }}/releases/{{ sha }}"
+    tarball: "{{ lookup('ansible.builtin.env', 'TMPDIR') | default('/tmp', true) }}/bounting-{{ sha }}.tgz"
+    compose: "docker compose -f {{ app_root }}/current/deploy/docker-compose.yml --env-file {{ app_root }}/.env"
+    caddy_container: suelomio-caddy-1
+    sites_dir: /opt/suelomio/caddy/sites
+  tasks:
+    - name: Every setting is present (sign-in needs mail, privacy needs an operator)
+      ansible.builtin.assert:
+        that:
+          - controller_name | default('') | length > 0
+          - contact_email | default('') | length > 0
+          - resend_key | default('') | length > 0
+          - mail_from | default('') | length > 0
+        fail_msg: The vars file needs controller_name, contact_email, resend_key and mail_from.
+      no_log: true
+
+    - name: Refuse to ship uncommitted changes
+      delegate_to: localhost
+      ansible.builtin.command: git -C {{ repo_root }} status --porcelain --untracked-files=no
+      register: dirty
+      changed_when: false
+      failed_when: dirty.stdout != ""
+
+    - name: The shared Caddy imports caddy/sites
+      ansible.builtin.command: grep -q '^import sites/\*\.caddy' /opt/suelomio/caddy/Caddyfile
+      changed_when: false
+
+    - name: Package the committed tree
+      delegate_to: localhost
+      ansible.builtin.command: git -C {{ repo_root }} archive --format=tar.gz -o {{ tarball }} HEAD
+      changed_when: true
+
+    - name: Release directory
+      ansible.builtin.file:
+        path: "{{ release }}"
+        state: directory
+        mode: "0750"
+
+    - name: Unpack the release
+      ansible.builtin.unarchive:
+        src: "{{ tarball }}"
+        dest: "{{ release }}"
+
+    - name: Point current at this release
+      ansible.builtin.file:
+        src: "{{ release }}"
+        dest: "{{ app_root }}/current"
+        state: link
+        force: true
+
+    - name: Does the environment file exist
+      ansible.builtin.stat:
+        path: "{{ app_root }}/.env"
+      register: envfile
+
+    - name: Create the environment file with fresh secrets (first deploy only)
+      when: not envfile.stat.exists
+      ansible.builtin.copy:
+        dest: "{{ app_root }}/.env"
+        mode: "0600"
+        content: |
+          POSTGRES_PASSWORD={{ lookup('ansible.builtin.password', '/dev/null', length=40, chars=['ascii_letters', 'digits']) }}
+          BOUNTING_SECRET={{ lookup('ansible.builtin.password', '/dev/null', length=64, chars=['hexdigits']) | lower }}
+      no_log: true
+
+    - name: Settings from the vars file
+      ansible.builtin.lineinfile:
+        path: "{{ app_root }}/.env"
+        regexp: "^{{ item.key }}="
+        line: "{{ item.key }}={{ item.value }}"
+      loop:
+        - { key: CONTROLLER_NAME, value: "{{ controller_name }}" }
+        - { key: CONTROLLER_TAX_ID, value: "{{ controller_tax_id | default('') }}" }
+        - { key: CONTACT_EMAIL, value: "{{ contact_email }}" }
+        - { key: BOUNTING_RESEND_KEY, value: "{{ resend_key }}" }
+        - { key: BOUNTING_MAIL_FROM, value: "\"{{ mail_from }}\"" }
+      no_log: true
+
+    - name: Build and start the stack
+      ansible.builtin.command: "{{ compose }} up -d --build --remove-orphans"
+      args:
+        chdir: "{{ app_root }}/current/deploy"
+      changed_when: true
+
+    - name: Wait for the API
+      ansible.builtin.command: "{{ compose }} exec -T api wget -qO- http://127.0.0.1:8091/api/healthz"
+      register: health
+      retries: 30
+      delay: 2
+      until: health.rc == 0
+      changed_when: false
+
+    - name: Wait for the first import (the board must not open empty)
+      ansible.builtin.shell: >-
+        {{ compose }} exec -T api wget -qO- http://127.0.0.1:8091/api/stats | grep -q '"open":[1-9]'
+      register: imported
+      retries: 30
+      delay: 4
+      until: imported.rc == 0
+      changed_when: false
+
+    - name: Wait for the web server
+      ansible.builtin.command: "{{ compose }} exec -T web wget -qO- http://127.0.0.1:3000/"
+      register: webup
+      retries: 30
+      delay: 2
+      until: webup.rc == 0
+      changed_when: false
+
+    - name: Install the site file, validate, reload the proxy (remove it again if invalid)
+      block:
+        - name: Site file
+          ansible.builtin.copy:
+            src: "{{ repo_root }}/deploy/bounting.caddy"
+            dest: "{{ sites_dir }}/bounting.caddy"
+            mode: "0644"
+        - name: Validate the whole proxy configuration
+          ansible.builtin.command: >-
+            docker exec {{ caddy_container }} caddy validate
+            --config /etc/caddy/Caddyfile --adapter caddyfile
+          changed_when: false
+        - name: Reload the proxy (graceful, no restart)
+          ansible.builtin.command: >-
+            docker exec {{ caddy_container }} caddy reload
+            --config /etc/caddy/Caddyfile --adapter caddyfile
+          changed_when: true
+      rescue:
+        - name: Remove the site file so the proxy config stays valid
+          ansible.builtin.file:
+            path: "{{ sites_dir }}/bounting.caddy"
+            state: absent
+        - name: Stop here
+          ansible.builtin.fail:
+            msg: >-
+              Installing the site file failed at "{{ ansible_failed_task.name }}":
+              {{ ansible_failed_result.msg | default(ansible_failed_result.stderr | default('')) }}.
+              The file was removed and the proxy was not reloaded.
+
+    - name: Keep the last three releases
+      ansible.builtin.shell: |
+        set -eu
+        cd {{ app_root }}/releases
+        ls -1t | tail -n +4 | while read -r d; do [ "$d" != "{{ sha }}" ] && rm -rf -- "$d"; done
+      changed_when: false
