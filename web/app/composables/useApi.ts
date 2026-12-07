@@ -31,21 +31,12 @@ export interface Mission {
   first_seen?: string
 }
 
-export interface SourceStats {
-  source: string
-  label: string
+export interface Stats {
   open: number
   paying: number
   top_reward?: number
   top_currency?: string
-  last_imported?: string
-}
-
-export interface Stats {
-  open: number
-  paying: number
-  sources: SourceStats[]
-  samples: Mission[]
+  updated_at?: string
 }
 
 export interface Account {
@@ -53,10 +44,6 @@ export interface Account {
   created_at: string
   work_optin: boolean
   work_optin_at?: string
-}
-
-export const sourceLabels: Record<string, string> = {
-  hackerone: 'HackerOne', bugcrowd: 'Bugcrowd', intigriti: 'Intigriti', yeswehack: 'YesWeHack',
 }
 
 const symbols: Record<string, string> = { USD: '$', EUR: '€', GBP: '£' }

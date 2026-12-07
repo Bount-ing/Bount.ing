@@ -208,8 +208,8 @@ func parseHackerOne(b []byte) ([]Mission, error) {
 
 func parseBugcrowd(b []byte) ([]Mission, error) {
 	var rows []struct {
-		Name      string `json:"name"`
-		URL       string `json:"url"`
+		Name      string  `json:"name"`
+		URL       string  `json:"url"`
 		MaxPayout float64 `json:"max_payout"`
 		Targets   struct {
 			InScope []struct {
@@ -294,10 +294,10 @@ func parseIntigriti(b []byte) ([]Mission, error) {
 // pay in euros.
 func parseYesWeHack(b []byte) ([]Mission, error) {
 	var rows []struct {
-		ID       string `json:"id"`
-		Name     string `json:"name"`
-		Public   bool   `json:"public"`
-		Disabled bool   `json:"disabled"`
+		ID       string  `json:"id"`
+		Name     string  `json:"name"`
+		Public   bool    `json:"public"`
+		Disabled bool    `json:"disabled"`
 		Min      float64 `json:"min_bounty"`
 		Max      float64 `json:"max_bounty"`
 		Targets  struct {

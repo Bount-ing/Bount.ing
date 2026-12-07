@@ -44,8 +44,9 @@ const c = useRuntimeConfig().public
       codes are sent through Resend. Nothing is sold or shared.</p>
 
     <h2>Program data</h2>
-    <p>The missions come from the public programs of HackerOne, Bugcrowd, Intigriti and YesWeHack, through
-      bounty-targets-data. We keep a program's name, link, reward range, number of targets and kinds of
+    <p>The missions come from public bug bounty programs, through
+      <a href="https://github.com/arkadiyt/bounty-targets-data" rel="noopener">bounty-targets-data</a>
+      (MIT licence, copyright (c) 2017 Arkadiy Tetelman). We keep a program's name, link, reward range, number of targets and kinds of
       asset; its rules and scope stay on the platform. A platform that wants its programs removed can write
       to the contact above.</p>
   </article>

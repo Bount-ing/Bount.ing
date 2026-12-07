@@ -27,7 +27,10 @@ const query = computed(() => {
   return q
 })
 
-const { data, error, status } = await useApi<{ total: number, missions: Mission[] }>('/api/missions', { key: 'missions', query })
+const { data, error, status } = await useApi<{ total: number, missions: Mission[], sources: Record<string, string> }>('/api/missions', { key: 'missions', query })
+// Platform names come with the list, so they never reach a signed-out visitor.
+const labels = ref<Record<string, string>>({})
+watch(data, d => { if (d?.sources) labels.value = d.sources }, { immediate: true })
 const signedOut = computed(() => error.value?.statusCode === 401)
 const pages = computed(() => Math.max(1, Math.ceil((data.value?.total ?? 0) / PAGE)))
 const page = computed(() => Math.floor(f.offset / PAGE) + 1)
@@ -56,7 +59,7 @@ const assets = ['web', 'api', 'mobile', 'source', 'hardware', 'other']
       <label>Platform
         <select v-model="f.source">
           <option value="">All</option>
-          <option v-for="(label, key) in sourceLabels" :key="key" :value="key">{{ label }}</option>
+          <option v-for="(label, key) in labels" :key="key" :value="key">{{ label }}</option>
         </select>
       </label>
       <label>Asset
@@ -91,7 +94,7 @@ const assets = ['web', 'api', 'mobile', 'source', 'hardware', 'other']
       <li v-for="m in data.missions" :key="m.id" class="mission">
         <div class="m-main">
           <a :href="m.url" rel="noopener" target="_blank" class="m-title">{{ m.title }}</a>
-          <span class="m-src">{{ sourceLabels[m.source] ?? m.source }}</span>
+          <span class="m-src">{{ labels[m.source] ?? m.source }}</span>
         </div>
         <div class="m-reward" :class="{ unpaid: !m.pays_cash }">{{ reward(m) }}</div>
         <div class="m-meta">

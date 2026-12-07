@@ -149,8 +149,13 @@ func TestGateAndList(t *testing.T) {
 	if code != 200 || stats["open"].(float64) != 12 || stats["paying"].(float64) != 9 {
 		t.Fatalf("stats: %d %v", code, stats)
 	}
-	if n := len(stats["samples"].([]any)); n != 5 {
-		t.Errorf("want 5 samples, got %d", n)
+	if stats["top_reward"].(float64) != 30000 || stats["updated_at"] == nil {
+		t.Errorf("stats top reward / update time: %v", stats)
+	}
+	for _, k := range []string{"sources", "samples"} {
+		if _, leaked := stats[k]; leaked {
+			t.Errorf("public stats expose %q before sign-in", k)
+		}
 	}
 	if code, _ := e.do(c, "GET", "/api/missions", nil); code != 401 {
 		t.Fatalf("missions without a session: %d, want 401", code)
@@ -163,6 +168,9 @@ func TestGateAndList(t *testing.T) {
 	code, list := e.do(c, "GET", "/api/missions", nil)
 	if code != 200 || list["total"].(float64) != 12 {
 		t.Fatalf("missions: %d %v", code, list["total"])
+	}
+	if l := list["sources"].(map[string]any); l["hackerone"] != "HackerOne" {
+		t.Errorf("signed-in list carries platform labels: %v", list["sources"])
 	}
 	first := list["missions"].([]any)[0].(map[string]any)
 	if first["id"] != "ig:onepassword/1passwordbugbountyprogram" {

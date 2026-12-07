@@ -26,7 +26,7 @@ export default defineNuxtConfig({
       title: 'Bount.ing · public bug bounty programs in one list',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'The public bug bounty programs of HackerOne, Bugcrowd, Intigriti and YesWeHack in one list, refreshed every hour.' },
+        { name: 'description', content: 'Paying public bug bounty programs in one list, refreshed every hour. Sort by reward, filter by what you test.' },
         { name: 'theme-color', content: '#008888' },
       ],
       link: [

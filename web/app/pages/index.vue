@@ -1,48 +1,44 @@
 <script setup lang="ts">
+// Public page: numbers only. Program names, platforms and links are shown
+// once the account exists and its code is confirmed.
 const { data: stats } = await useApi<Stats>('/api/stats')
 onMounted(() => track(1))
-const more = computed(() => Math.max(0, (stats.value?.open ?? 0) - (stats.value?.samples.length ?? 0)))
+
+const updated = computed(() => {
+  const at = stats.value?.updated_at
+  if (!at) return ''
+  const min = Math.max(1, Math.round((Date.now() - new Date(at).getTime()) / 60000))
+  return min < 60 ? `${min} min ago` : `${Math.round(min / 60)} h ago`
+})
 </script>
 
 <template>
   <section class="hero">
     <h1 v-if="stats && stats.paying">{{ stats.paying.toLocaleString('en') }} paying bug bounty programs. One list.</h1>
-    <h1 v-else>Public bug bounty programs. One list.</h1>
-    <p class="lead">The public programs of HackerOne, Bugcrowd, Intigriti and YesWeHack, refreshed every hour.
-      Sort by reward, filter by what you test, then open the program on its platform.</p>
+    <h1 v-else>Paying bug bounty programs. One list.</h1>
+    <p class="lead">Public bug bounty programs, refreshed every hour. Sort by reward, filter by what you
+      test, open the program in one click.</p>
     <div class="cta-row">
       <NuxtLink to="/join" class="cta">See the full list</NuxtLink>
       <span class="note">Free. Your email and a 6-digit code, nothing else.</span>
     </div>
   </section>
 
-  <section v-if="stats && stats.sources.length" class="block">
-    <h2>What is in it</h2>
-    <table class="grid">
-      <thead><tr><th>Platform</th><th class="num">Open</th><th class="num">Paying</th><th class="num">Top reward</th></tr></thead>
-      <tbody>
-        <tr v-for="s in stats.sources" :key="s.source">
-          <td>{{ s.label }}</td>
-          <td class="num">{{ s.open }}</td>
-          <td class="num">{{ s.paying }}</td>
-          <td class="num">{{ money(s.top_reward, s.top_currency) || '—' }}</td>
-        </tr>
-      </tbody>
-    </table>
+  <section v-if="stats && stats.open" class="block">
+    <dl class="figures">
+      <div><dt>Open programs</dt><dd>{{ stats.open.toLocaleString('en') }}</dd></div>
+      <div><dt>Pay cash</dt><dd>{{ stats.paying.toLocaleString('en') }}</dd></div>
+      <div v-if="stats.top_reward"><dt>Top reward</dt><dd>{{ money(stats.top_reward, stats.top_currency) }}</dd></div>
+      <div v-if="updated"><dt>Updated</dt><dd>{{ updated }}</dd></div>
+    </dl>
   </section>
 
-  <section v-if="stats && stats.samples.length" class="block">
-    <h2>Five of them</h2>
-    <ul class="missions">
-      <li v-for="m in stats.samples" :key="m.id" class="mission">
-        <div class="m-main">
-          <a :href="m.url" rel="noopener" target="_blank" class="m-title">{{ m.title }}</a>
-          <span class="m-src">{{ sourceLabels[m.source] ?? m.source }}</span>
-        </div>
-        <div class="m-reward">{{ reward(m) }}</div>
-      </li>
-    </ul>
-    <p v-if="more" class="note">And {{ more.toLocaleString('en') }} more, with filters, once you
-      <NuxtLink to="/join">sign in</NuxtLink>.</p>
+  <section class="block">
+    <h2>What you get after the code</h2>
+    <ol class="steps">
+      <li>Every program by name, with its reward range and how many targets are in scope.</li>
+      <li>Filters for what you test: web, API, mobile, source code, hardware.</li>
+      <li>One click to the program, where its rules and scope live.</li>
+    </ol>
   </section>
 </template>
