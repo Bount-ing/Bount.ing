@@ -2,16 +2,15 @@
 
 Every public, funded security mission in one place.
 
-**Status: v3 in progress.** Step 1 (this tree's `api/`) imports the public bug bounty programs of HackerOne, Bugcrowd, Intigriti and YesWeHack every hour and serves them behind a sign-in by emailed code. The web pages and the deployment come next. The spec is [docs/SPEC.md](docs/SPEC.md).
+**Status: v3 in progress.** `api/` imports the public bug bounty programs of HackerOne, Bugcrowd, Intigriti and YesWeHack every hour and serves them behind a sign-in by emailed code; `web/` is the site (Nuxt). The deployment comes next. The spec is [docs/SPEC.md](docs/SPEC.md).
 
-`wui/` and `dcdn/` belong to the archived v2 (an open-source bounty marketplace) and will be replaced. Its thesis stays in [docs/V2_THESIS.md](docs/V2_THESIS.md) and [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
+The v2 code (an open-source bounty marketplace) is in the git history. Its thesis stays in [docs/V2_THESIS.md](docs/V2_THESIS.md) and [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
 
 ## Run it locally
 
 ```sh
 cp .env.example .env          # set BOUNTING_SECRET: openssl rand -hex 32
-docker compose up --build     # API on 127.0.0.1:8091; sign-in codes appear in its log
-curl 127.0.0.1:8091/api/stats
+docker compose up --build     # site on 127.0.0.1:8080; sign-in codes appear in the API log
 ```
 
 Tests (the integration tests need a throwaway PostgreSQL; they drop every table):
