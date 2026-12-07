@@ -1,0 +1,163 @@
+[
+ {
+  "allows_bounty_splitting": true,
+  "average_time_to_bounty_awarded": null,
+  "average_time_to_first_program_response": 51.0,
+  "average_time_to_report_resolved": null,
+  "handle": "omarchy",
+  "id": 0,
+  "managed_program": false,
+  "name": "Omarchy",
+  "offers_bounties": true,
+  "offers_swag": false,
+  "response_efficiency_percentage": 86,
+  "submission_state": "open",
+  "url": "https://hackerone.com/omarchy",
+  "website": "http://omarchy.org",
+  "targets": {
+   "in_scope": [
+    {
+     "asset_identifier": "https://github.com/omacom/omarchy",
+     "asset_type": "SOURCE_CODE",
+     "availability_requirement": null,
+     "confidentiality_requirement": null,
+     "eligible_for_bounty": true,
+     "eligible_for_submission": true,
+     "instruction": "",
+     "integrity_requirement": null,
+     "max_severity": "critical"
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "allows_bounty_splitting": true,
+  "average_time_to_bounty_awarded": 477.0,
+  "average_time_to_first_program_response": 5.0,
+  "average_time_to_report_resolved": 898.0,
+  "handle": "common_codes",
+  "id": 0,
+  "managed_program": true,
+  "name": "d-you App & German EUDI Wallet Ecosystem",
+  "offers_bounties": true,
+  "offers_swag": false,
+  "response_efficiency_percentage": 91,
+  "submission_state": "open",
+  "url": "https://hackerone.com/common_codes",
+  "website": "https://eudi-wallet.gov.de/",
+  "targets": {
+   "in_scope": [
+    {
+     "asset_identifier": "d-you Wallet Android Test",
+     "asset_type": "GOOGLE_PLAY_APP_ID",
+     "availability_requirement": null,
+     "confidentiality_requirement": null,
+     "eligible_for_bounty": true,
+     "eligible_for_submission": true,
+     "instruction": null,
+     "integrity_requirement": null,
+     "max_severity": "critical"
+    },
+    {
+     "asset_identifier": "d-you Wallet iOS Test",
+     "asset_type": "TESTFLIGHT",
+     "availability_requirement": null,
+     "confidentiality_requirement": null,
+     "eligible_for_bounty": true,
+     "eligible_for_submission": true,
+     "instruction": null,
+     "integrity_requirement": null,
+     "max_severity": "critical"
+    },
+    {
+     "asset_identifier": "eudi-hub.gov.de",
+     "asset_type": "URL",
+     "availability_requirement": null,
+     "confidentiality_requirement": null,
+     "eligible_for_bounty": true,
+     "eligible_for_submission": true,
+     "instruction": "",
+     "integrity_requirement": null,
+     "max_severity": "critical"
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "allows_bounty_splitting": false,
+  "average_time_to_bounty_awarded": null,
+  "average_time_to_first_program_response": 0.0,
+  "average_time_to_report_resolved": null,
+  "handle": "verisk_vdp",
+  "id": 0,
+  "managed_program": true,
+  "name": "Verisk VDP",
+  "offers_bounties": false,
+  "offers_swag": false,
+  "response_efficiency_percentage": 77,
+  "submission_state": "open",
+  "url": "https://hackerone.com/verisk_vdp",
+  "website": "http://verisk.com",
+  "targets": {
+   "in_scope": [
+    {
+     "asset_identifier": "*.iso.com",
+     "asset_type": "WILDCARD",
+     "availability_requirement": null,
+     "confidentiality_requirement": null,
+     "eligible_for_bounty": false,
+     "eligible_for_submission": true,
+     "instruction": "",
+     "integrity_requirement": null,
+     "max_severity": "critical"
+    },
+    {
+     "asset_identifier": "*.verisk.com",
+     "asset_type": "WILDCARD",
+     "availability_requirement": null,
+     "confidentiality_requirement": null,
+     "eligible_for_bounty": false,
+     "eligible_for_submission": true,
+     "instruction": "",
+     "integrity_requirement": null,
+     "max_severity": "critical"
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "allows_bounty_splitting": true,
+  "average_time_to_bounty_awarded": null,
+  "average_time_to_first_program_response": 51.0,
+  "average_time_to_report_resolved": null,
+  "handle": "closed_fixture",
+  "id": 0,
+  "managed_program": false,
+  "name": "Omarchy",
+  "offers_bounties": true,
+  "offers_swag": false,
+  "response_efficiency_percentage": 86,
+  "submission_state": "paused",
+  "url": "https://hackerone.com/omarchy",
+  "website": "http://omarchy.org",
+  "targets": {
+   "in_scope": [
+    {
+     "asset_identifier": "https://github.com/omacom/omarchy",
+     "asset_type": "SOURCE_CODE",
+     "availability_requirement": null,
+     "confidentiality_requirement": null,
+     "eligible_for_bounty": true,
+     "eligible_for_submission": true,
+     "instruction": "",
+     "integrity_requirement": null,
+     "max_severity": "critical"
+    }
+   ],
+   "out_of_scope": []
+  }
+ }
+]

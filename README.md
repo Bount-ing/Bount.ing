@@ -1,20 +1,28 @@
-# Bount.ing — archived (September 2026)
+# Bount.ing
 
-> **This project is no longer maintained.** Nothing runs at bount.ing any more, the code is kept as-is for reference, and the repository is read-only.
+Every public, funded security mission in one place.
 
-Bount.ing was a results-based marketplace for open-source contributions: pooled bounties on issues, first merged PR wins, a solver reputation built from merge history, and structured provenance disclosure on every PR. Two attempts were made, in 2024 and in May 2026. Both stalled on the same thing: distribution. The idea was never refuted by the market, because it never reached one. That is the honest cause of death.
+**Status: v3 in progress.** Step 1 (this tree's `api/`) imports the public bug bounty programs of HackerOne, Bugcrowd, Intigriti and YesWeHack every hour and serves them behind a sign-in by emailed code. The web pages and the deployment come next. The spec is [docs/SPEC.md](docs/SPEC.md).
 
-## What is worth keeping
+`wui/` and `dcdn/` belong to the archived v2 (an open-source bounty marketplace) and will be replaced. Its thesis stays in [docs/V2_THESIS.md](docs/V2_THESIS.md) and [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
 
-- [docs/V2_THESIS.md](docs/V2_THESIS.md) — the five-mechanism thesis (multi-sponsor bounties, time-sensitive bounties, open competition, solver reputation, provenance disclosure). It aged well: AI agents solving open-source issues at scale is now the present, and the trust layer it describes is the missing piece.
-- [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) — the design questions that were resolved and the ones that were not.
-- The Go API and Vue 3 front end below, as a worked example, not as a base to build on.
+## Run it locally
 
-## If you want to pick this up
+```sh
+cp .env.example .env          # set BOUNTING_SECRET: openssl rand -hex 32
+docker compose up --build     # API on 127.0.0.1:8091; sign-in codes appear in its log
+curl 127.0.0.1:8091/api/stats
+```
 
-Start from the thesis, not the code. And start with a channel: who will list the first bounties and who will solve them. A third attempt that leads with mechanism design repeats the first two.
+Tests (the integration tests need a throwaway PostgreSQL; they drop every table):
 
-Revival: the domain is held. If it ever restarts, it restarts with this autopsy.
+```sh
+cd api
+go test ./...
+BOUNTING_TEST_DATABASE_URL=postgres://user:pass@127.0.0.1:5432/scratch?sslmode=disable go test -p 1 ./...
+```
+
+Program data: HackerOne, Bugcrowd, Intigriti and YesWeHack, through [bounty-targets-data](https://github.com/arkadiyt/bounty-targets-data) (MIT). Each mission links back to its program on the platform.
 
 ---
 

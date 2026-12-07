@@ -1,32 +1,15 @@
-# Use golang base image from Docker Hub
-FROM golang:1.23-alpine as builder
-
-# Set the Current Working Directory inside the container
-WORKDIR /app
-
-# Copy go mod and sum files
+FROM golang:1.25.12-alpine AS build
+WORKDIR /src
 COPY go.mod go.sum ./
-
-# Download all dependencies. Dependencies will be cached if the go.mod and go.sum files are not changed
 RUN go mod download
-
-# Copy the source from the current directory to the Working Directory inside the container
 COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/bounting-api ./cmd/bounting-api
 
-# Build the Go app
-RUN go build -o bounting-api .
-
-# Start a new stage from scratch
-FROM alpine:latest  
-
-WORKDIR /root/
-
-# Copy the Pre-built binary file from the previous stage
-COPY --from=builder /app/bounting-api .
-
-# Expose port 8080 to the outside world
-EXPOSE 8080
-
-# Command to run the executable
-CMD ["./bounting-api"]
-
+FROM alpine:3.22
+RUN adduser -D -H -u 10001 app && apk add --no-cache ca-certificates wget
+COPY --from=build /out/bounting-api /usr/local/bin/bounting-api
+USER app
+ENV BOUNTING_ADDR=:8091
+EXPOSE 8091
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD wget -qO- http://127.0.0.1:8091/api/healthz >/dev/null || exit 1
+ENTRYPOINT ["bounting-api"]

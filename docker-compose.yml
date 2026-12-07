@@ -1,80 +1,31 @@
+# Local development: PostgreSQL and the API. Sign-in codes go to the API log.
+#   cp .env.example .env   # then set BOUNTING_SECRET (openssl rand -hex 32)
+#   docker compose up --build
 services:
   db:
-    image: postgres
-    env_file:
-      - .env
+    image: postgres:17-alpine
     environment:
-      - POSTGRES_PASSWORD=${DB_PWD}
-      - POSTGRES_USER=${DB_USER}
-    ports:
-      - 6500:${DB_PORT}
+      POSTGRES_USER: bounting
+      POSTGRES_PASSWORD: bounting
+      POSTGRES_DB: bounting
     volumes:
       - db:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "sh -c 'pg_isready -U $DB_USER'"]
+      test: ["CMD-SHELL", "pg_isready -U bounting -d bounting"]
       interval: 3s
       retries: 10
 
-  rabbitmq:
-    image: "rabbitmq:3-management"
-    container_name: rabbitmq
-    ports:
-      - "5672:${RABBITMQ_PORT}"  # AMQP protocol port
-      - "15672:${RABBITMQ_MANAGEMENT_PORT}" # Management UI
-    env_file:
-      - .env
-    volumes:
-      - rabbitmq_data:/var/lib/rabbitmq/mnesia  # Ensure persistence
-    healthcheck:
-      test: ["CMD", "rabbitmqctl", "status"]
-      interval: 10s
-      retries: 5
-      start_period: 20s
-
   api:
     build: ./api
-    env_file:
-      - .env
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://bounting:bounting@db:5432/bounting?sslmode=disable
+      BOUNTING_MAIL: log
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8091:8091"
     depends_on:
-      - rabbitmq
-      - db
-
-  wui:
-    build: ./wui
-    env_file:
-      - .env
-    ports:
-      - "3000:3000"
-    depends_on:
-      - api
-    volumes:
-      - ./wui/src:/app/src:Z
-      - ./wui/public:/app/public:Z
-
-  dcdn:
-    build: ./dcdn
-    ports:
-      - "3001:3001"
-    depends_on:
-      - db
-      - api
-    env_file:
-      - .env
-
-  redis:
-    image: redis:6.0.9
-    ports:
-      - "6379:6379"
-
-  adminer:
-    image: adminer
-    ports:
-      - 9090:8080
-    depends_on:
-      - db
+      db:
+        condition: service_healthy
 
 volumes:
   db:
-  rabbitmq_data:
