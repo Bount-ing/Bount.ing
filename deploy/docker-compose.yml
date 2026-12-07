@@ -1,0 +1,59 @@
+# Bount.ing on the shared box. The proxy (Caddy) belongs to another stack and
+# reaches these containers over the external `edge` network; nothing is
+# published on a host port. Secrets and settings come from /opt/bounting/.env.
+name: bounting
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bounting
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: bounting
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bounting -d bounting"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ../api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://bounting:${POSTGRES_PASSWORD}@db:5432/bounting?sslmode=disable
+      BOUNTING_SECRET: ${BOUNTING_SECRET}
+      BOUNTING_COOKIE_SECURE: "1"
+      BOUNTING_RESEND_KEY: ${BOUNTING_RESEND_KEY:-}
+      BOUNTING_MAIL_FROM: ${BOUNTING_MAIL_FROM:-}
+    networks:
+      default:
+      edge:
+        aliases: [bounting-api]
+
+  web:
+    build: ../web
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      NUXT_API_BASE: http://api:8091
+      NUXT_PUBLIC_CONTROLLER_NAME: ${CONTROLLER_NAME}
+      NUXT_PUBLIC_CONTROLLER_TAX_ID: ${CONTROLLER_TAX_ID}
+      NUXT_PUBLIC_CONTACT_EMAIL: ${CONTACT_EMAIL}
+    networks:
+      default:
+      edge:
+        aliases: [bounting-web]
+
+volumes:
+  pgdata:
+
+networks:
+  edge:
+    external: true
+    name: suelomio_edge
