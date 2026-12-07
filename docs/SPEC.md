@@ -33,9 +33,12 @@ YesWeHack rewards come without a currency in the mirror; they are stored as EUR.
 
 ## Screens
 
+Program names, platforms, rewards per program and links are shown only once the account exists and its code is confirmed. The public page, the public API (`/api/stats`) and the code shipped to the browser carry numbers only. The data credit (bounty-targets-data, MIT) is on `/privacy`.
+
+
 | Screen | Signed out | Signed in |
 |---|---|---|
-| `/` landing | counts per source, 5 sample missions, sign-up | same |
+| `/` landing | numbers only: open programs, paying, top reward, last update; sign-up | same |
 | `/missions` | the sign-in wall | the list: filters (source, pays cash, minimum reward, asset kind, search), sort by reward or newest |
 | `/account` | sign-in link | email, the work box (tick or untick), sign out, delete the account in one click |
 | `/privacy` | yes | yes |
@@ -72,3 +75,4 @@ Alerts (a paid plan, later), agent API keys, contests, one-off missions, languag
 | 2026-12-07 | `/api/missions` without a session | 401 |
 | 2026-12-07 | Phone walk at 375×667 through a local proxy: landing → wall → email → wrong code ("4 tries left") → code → work box (unticked) → list → filters → account → untick → delete → wall | all steps pass, no horizontal overflow; the funnel recorded the visit at step 5 |
 | 2026-12-07 | Live at bount.ing: code mail through Resend (eu-west-1), sign-in, list, deletion | the mail landed in a Gmail inbox (Updates tab) within a second; list 200 with a Secure cookie; 401 after deletion; 0 accounts left |
+| 2026-12-07 | Signed out: landing, privacy page, `/api/stats` and every shipped browser file name no platform and no program; signed in: names and platforms shown | pass (phone walk + scan of the built site) |

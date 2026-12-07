@@ -1,7 +1,7 @@
 // Package httpapi serves the Bount.ing JSON API.
 //
 //	GET  /api/healthz
-//	GET  /api/stats                 public: counts per source + sample missions
+//	GET  /api/stats                 public: numbers only (open, paying, top reward, last update)
 //	GET  /api/missions              signed in: the list, filtered and paged
 //	POST /api/auth/code    {email}          sends a 6-digit code (always 200 for a valid address)
 //	POST /api/auth/verify  {email, code}    signs in, creating the account if new
@@ -126,36 +126,33 @@ func (s *server) healthz(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 }
 
-type sourceInfo struct {
-	store.SourceStats
-	Label string `json:"label"`
-}
-
+// stats is the public summary: numbers only. Program names, platforms and
+// links are shown only to signed-in accounts.
 func (s *server) stats(w http.ResponseWriter, r *http.Request) {
 	st, err := s.st.Stats(r.Context())
 	if err != nil {
 		s.internal(w, "stats", err)
 		return
 	}
-	samples, err := s.st.Samples(r.Context(), 5)
-	if err != nil {
-		s.internal(w, "samples", err)
-		return
-	}
-	labels := map[string]string{}
-	for _, src := range sources.All {
-		labels[src.Name] = src.Label
-	}
-	out := make([]sourceInfo, 0, len(st))
 	var open, paying int
+	var top int64
+	var topCurrency string
+	var updated *time.Time
 	for _, x := range st {
-		out = append(out, sourceInfo{x, labels[x.Source]})
 		open += x.Open
 		paying += x.Paying
+		if x.TopReward != nil && *x.TopReward > top {
+			top, topCurrency = *x.TopReward, x.TopCurrency
+		}
+		if x.LastImported != nil && (updated == nil || x.LastImported.After(*updated)) {
+			updated = x.LastImported
+		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"open": open, "paying": paying, "sources": out, "samples": samples,
-	})
+	out := map[string]any{"open": open, "paying": paying, "updated_at": updated}
+	if top > 0 {
+		out["top_reward"], out["top_currency"] = top, topCurrency
+	}
+	writeJSON(w, http.StatusOK, out)
 }
 
 var assetKinds = map[string]bool{"web": true, "api": true, "mobile": true, "source": true, "hardware": true, "other": true}
@@ -210,7 +207,11 @@ func (s *server) missions(w http.ResponseWriter, r *http.Request, _ store.User) 
 		s.internal(w, "list missions", err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"total": total, "missions": rows})
+	labels := map[string]string{}
+	for _, src := range sources.All {
+		labels[src.Name] = src.Label
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"total": total, "missions": rows, "sources": labels})
 }
 
 func (s *server) visit(w http.ResponseWriter, r *http.Request) {

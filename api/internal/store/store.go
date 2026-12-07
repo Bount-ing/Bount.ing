@@ -233,27 +233,3 @@ func (s *Store) ListMissions(ctx context.Context, f Filter) ([]MissionRow, int, 
 	}
 	return out, total, rows.Err()
 }
-
-// Samples returns up to n open, paying missions with the largest rewards, at
-// most two per source, for the public landing page.
-func (s *Store) Samples(ctx context.Context, n int) ([]MissionRow, error) {
-	rows, err := s.pool.Query(ctx, `SELECT id, source, kind, title, url, currency, reward_min,
-			reward_max, pays_cash, opens_at, closes_at, scope_count, asset_types, first_seen
-		FROM (SELECT *, row_number() OVER (PARTITION BY source ORDER BY reward_max DESC) AS rn
-			FROM missions WHERE closed_at IS NULL AND pays_cash AND reward_max IS NOT NULL) t
-		WHERE rn <= 2 ORDER BY reward_max DESC, title LIMIT $1`, n)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	out := []MissionRow{}
-	for rows.Next() {
-		var m MissionRow
-		if err := rows.Scan(&m.ID, &m.Source, &m.Kind, &m.Title, &m.URL, &m.Currency, &m.RewardMin,
-			&m.RewardMax, &m.PaysCash, &m.OpensAt, &m.ClosesAt, &m.ScopeCount, &m.AssetTypes, &m.FirstSeen); err != nil {
-			return nil, err
-		}
-		out = append(out, m)
-	}
-	return out, rows.Err()
-}

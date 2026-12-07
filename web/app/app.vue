@@ -21,9 +21,6 @@ const bare = computed(() => route.path === '/join')
       <NuxtPage />
     </main>
     <footer v-if="!bare" class="foot">
-      <p>Program data: HackerOne, Bugcrowd, Intigriti and YesWeHack, through
-        <a href="https://github.com/arkadiyt/bounty-targets-data" rel="noopener">bounty-targets-data</a> (MIT).
-        Every mission links to its program; rules and scope live there.</p>
       <p><NuxtLink to="/privacy">Privacy</NuxtLink> ·
         <a href="https://github.com/Bount-ing/Bount.ing" rel="noopener">Source</a></p>
     </footer>

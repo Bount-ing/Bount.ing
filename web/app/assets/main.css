@@ -68,6 +68,14 @@ h2 { font-size: 1.15rem; margin: 0 0 0.7rem; }
 .grid tr:last-child td { border-bottom: 0; }
 .num { text-align: right !important; font-variant-numeric: tabular-nums; }
 
+/* Landing figures */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.6rem; margin: 0; }
+.figures > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 0.9rem; }
+.figures dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-weight: 600; }
+.figures dd { margin: 0.2rem 0 0; font-size: 1.5rem; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.steps { margin: 0; padding-left: 1.3rem; color: var(--ink-soft); }
+.steps li { margin: 0 0 0.4rem; }
+
 /* Missions */
 .missions { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
 .mission { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 0.75rem 0.9rem; }
