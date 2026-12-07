@@ -1,0 +1,80 @@
+[
+ {
+  "id": "outscale",
+  "name": "3DS OUTSCALE",
+  "public": true,
+  "disabled": false,
+  "managed": null,
+  "min_bounty": 50,
+  "max_bounty": 5000,
+  "targets": {
+   "in_scope": [
+    {
+     "target": "https://cockpit-eu-west-2.outscale.com/",
+     "type": "web-application"
+    },
+    {
+     "target": "https://fcu.eu-west-2.outscale.com",
+     "type": "api"
+    },
+    {
+     "target": "https://lbu.eu-west-2.outscale.com",
+     "type": "api"
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "id": "atg-public-bug-bounty-program",
+  "name": "ATG Public Bug Bounty Program",
+  "public": true,
+  "disabled": false,
+  "managed": null,
+  "min_bounty": 0,
+  "max_bounty": 4000,
+  "targets": {
+   "in_scope": [
+    {
+     "target": "*.atg.se",
+     "type": "other"
+    },
+    {
+     "target": "www.atg.se",
+     "type": "web-application"
+    },
+    {
+     "target": "api.atg.se",
+     "type": "api"
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "id": "disabled-fixture",
+  "name": "BookBeat",
+  "public": true,
+  "disabled": true,
+  "managed": null,
+  "min_bounty": 50,
+  "max_bounty": 2000,
+  "targets": {
+   "in_scope": [
+    {
+     "target": "https://www.bookbeat.com",
+     "type": "web-application"
+    },
+    {
+     "target": "https://api.bookbeat.com",
+     "type": "api"
+    },
+    {
+     "target": "https://search-api.bookbeat.com",
+     "type": "api"
+    }
+   ],
+   "out_of_scope": []
+  }
+ }
+]

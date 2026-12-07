@@ -1,0 +1,110 @@
+[
+ {
+  "name": "CoinDesk Data - Data API ",
+  "url": "https://bugcrowd.com/engagements/CCData-mbb-og",
+  "allows_disclosure": false,
+  "managed_by_bugcrowd": true,
+  "safe_harbor": "full",
+  "max_payout": 7500,
+  "targets": {
+   "in_scope": [
+    {
+     "type": "api",
+     "target": "http://data-api.coindesk.com/",
+     "uri": "http://data-api.coindesk.com/",
+     "name": "CoinDesk Data - Data API",
+     "ipAddress": ""
+    },
+    {
+     "type": "api",
+     "target": "https://tools-api.cryptocompare.com/",
+     "uri": "https://tools-api.cryptocompare.com/",
+     "name": "CoinDesk Data - Tools API",
+     "ipAddress": ""
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "name": "FindOut InfoVis AB - Marketplace Bug Bounty Program",
+  "url": "https://bugcrowd.com/engagements/FindOut-infovis",
+  "allows_disclosure": false,
+  "managed_by_bugcrowd": true,
+  "safe_harbor": "full",
+  "max_payout": 1500,
+  "targets": {
+   "in_scope": [
+    {
+     "type": "website",
+     "target": "https://marketplace.atlassian.com/apps/1218391/dependency-map-for-jira-link-viewer?hosting=cloud",
+     "uri": "https://marketplace.atlassian.com/apps/1218391/dependency-map-for-jira-link-viewer?hosting=cloud",
+     "name": "https://marketplace.atlassian.com/apps/1218391/dependency-map-for-jira-link-viewer?hosting=cloud",
+     "ipAddress": null
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "name": "Jaanga Marketplace Bug Bounty",
+  "url": "https://bugcrowd.com/engagements/JaangaInc-mbb-market",
+  "allows_disclosure": false,
+  "managed_by_bugcrowd": true,
+  "safe_harbor": "partial",
+  "max_payout": 1500,
+  "targets": {
+   "in_scope": [
+    {
+     "type": "website",
+     "target": "https://marketplace.atlassian.com/apps/1236750?tab=overview&hosting=cloud",
+     "uri": "https://marketplace.atlassian.com/apps/1236750?tab=overview&hosting=cloud",
+     "name": "Custom Fields Ambassador - https://marketplace.atlassian.com/apps/1236750?tab=overview&hosting=cloud",
+     "ipAddress": ""
+    },
+    {
+     "type": "website",
+     "target": "https://marketplace.atlassian.com/apps/1218225?tab=overview&hosting=cloud",
+     "uri": "https://marketplace.atlassian.com/apps/1218225?tab=overview&hosting=cloud",
+     "name": "Groupe Ambassadors - https://marketplace.atlassian.com/apps/1218225?tab=overview&hosting=cloud",
+     "ipAddress": ""
+    },
+    {
+     "type": "website",
+     "target": "https://marketplace.atlassian.com/apps/1219169/bulk-linker?hosting=cloud&tab=overview",
+     "uri": "https://marketplace.atlassian.com/apps/1219169/bulk-linker?hosting=cloud&tab=overview",
+     "name": "Bulk Linker (Jira App) - https://marketplace.atlassian.com/apps/1219169/bulk-linker?hosting=cloud&tab=overview",
+     "ipAddress": null
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "name": "Accxia Marketplace Bug Bounty ",
+  "url": "https://bugcrowd.com/engagements/accxia-gmbh",
+  "allows_disclosure": false,
+  "managed_by_bugcrowd": true,
+  "safe_harbor": "full",
+  "max_payout": 0,
+  "targets": {
+   "in_scope": [
+    {
+     "type": "other",
+     "target": "https://marketplace.atlassian.com/apps/1235944/intelligent-user-manager-ium-for-confluence-cloud?hosting=cloud&tab=overview",
+     "uri": "https://marketplace.atlassian.com/apps/1235944/intelligent-user-manager-ium-for-confluence-cloud?hosting=cloud&tab=overview",
+     "name": "Intelligent User Manager (IUM) for Confluence (Cloud) - https://marketplace.atlassian.com/apps/1235944/intelligent-user-manager-ium-for-confluence-cloud?hosting=cloud&tab=overview",
+     "ipAddress": null
+    },
+    {
+     "type": "website",
+     "target": "https://marketplace.atlassian.com/apps/1225449/intelligent-user-manager-ium-for-jira?hosting=cloud&tab=overview",
+     "uri": "https://marketplace.atlassian.com/apps/1225449/intelligent-user-manager-ium-for-jira?hosting=cloud&tab=overview",
+     "name": "IUM for Jira Cloud Forge - https://marketplace.atlassian.com/apps/1225449/intelligent-user-manager-ium-for-jira?hosting=cloud&tab=overview",
+     "ipAddress": ""
+    }
+   ],
+   "out_of_scope": []
+  }
+ }
+]

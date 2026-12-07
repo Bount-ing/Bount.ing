@@ -1,0 +1,116 @@
+[
+ {
+  "id": "53a05c4a-0fc0-45a0-b158-a7562b313f79",
+  "name": "1Password Bug Bounty Program",
+  "company_handle": "onepassword",
+  "handle": "1passwordbugbountyprogram",
+  "url": "https://www.intigriti.com/programs/onepassword/1passwordbugbountyprogram/detail",
+  "status": "open",
+  "confidentiality_level": "public",
+  "tacRequired": false,
+  "twoFactorRequired": false,
+  "min_bounty": {
+   "value": 50,
+   "currency": "USD"
+  },
+  "max_bounty": {
+   "value": 30000,
+   "currency": "USD"
+  },
+  "targets": {
+   "in_scope": [
+    {
+     "type": "url",
+     "endpoint": "<your-own-1password-account>.1password.com",
+     "description": "##### Your Own 1Password Account\n\n> Asset: <your-own-1password-account>.1password.com\n> Type: URL\n> Tier: Tier 1\n\n\nResearchers may test using a 1Password account they own, including Family or Business accounts owned or controlled by the researcher.\n\nTrial accounts may be created for security testing purposes.\n\t\n---\t\n\nTesting should focus on vulnerabilities affecting:\n\n* Authentication\n* Authorization\n* Account isolation\n* Vault isolation\n* User and group permissions\n* Sharing\n* Recovery\n* Account management\n* Passkeys\n* SSO\n* Device enrolment\n* Session handling\n* Cryptographic security boundaries\n* Cross-account or cross-vault access\n\nYou may only interact with accounts you own or accounts for which you have explicit permission from the account holder.",
+     "impact": "Tier 2"
+    },
+    {
+     "type": "url",
+     "endpoint": "https://events.1password.com/api/",
+     "description": "##### 1Password Events API\n\n> Asset: https://events.1password.com/api/\n> Type: API\n> Tier: Tier 1\n\n\nThe 1Password Events API is in scope for security testing.\n\nResearchers should focus on vulnerabilities that result in unauthorized access to protected 1Password data, functionality, accounts, or security-sensitive API operations.\n\n---\n\nTesting should focus on vulnerabilities affecting:\n\n* Authentication bypass\n* Authorization bypass\n* Account isolation\n* Unauthorized API access\n* Cross-account data access\n* Token handling\n* Session handling\n* API trust boundaries\n* Business logic vulnerabilities\n* Unauthorized access to protected 1Password resources\n* Privilege escalation\n* Access control enforcement\n\nReports should demonstrate meaningful security impact rather than unexpected API behaviour or implementation details without a practical attack scenario.",
+     "impact": "Tier 2"
+    },
+    {
+     "type": "other",
+     "endpoint": "<your-own-1password-account> \u2192 Latest Browser Extension",
+     "description": "##### 1Password Browser Extension\n\n> Asset: <your-own-1password-account> \u2192 Latest stable, beta, or nightly 1Password Browser Extension\n> Type: Browser Extension\n> Tier: Tier 1\n\nResearchers may test the latest stable, beta, or nightly versions of the 1Password Browser Extension using a 1Password account they own.\n\nSupported browsers include Chrome, Brave, Firefox, Edge, and Safari.\n\n---\n\t\nTesting should focus on vulnerabilities affecting:\n\n* Autofill security boundaries\n* Origin validation\n* Credential disclosure\n* Cross-origin behaviour\n* Extension privilege boundaries\n* Communication between the extension and 1Password\n* Vault authorization\n* Malicious-page interactions\n* Item access\n* Account isolation\n* Session or token handling\n* Browser-to-extension trust boundaries\n* Unauthorized access to protected vault data\n\nFindings must demonstrate an actual violation of an intended security boundary rather than behaviour that inherently follows from an attacker already controlling the browser, local device, or an already-authorized client.",
+     "impact": "Tier 2"
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "id": "554fc6c5-4ffa-4682-a3ba-7e86696e9b17",
+  "name": "Aikido Security: Bug Bounty Program",
+  "company_handle": "aikido",
+  "handle": "aikido",
+  "url": "https://www.intigriti.com/programs/aikido/aikido/detail",
+  "status": "open",
+  "confidentiality_level": "public",
+  "tacRequired": false,
+  "twoFactorRequired": false,
+  "min_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "max_bounty": {
+   "value": 2500,
+   "currency": "EUR"
+  },
+  "targets": {
+   "in_scope": [
+    {
+     "type": "url",
+     "endpoint": "app.aikido.dev",
+     "description": "This is our main application, which hosts the API as well as the front-end application.\n\nOur public API is also accessible via this host. Documentation is available here: https://apidocs.aikido.dev/.",
+     "impact": "Tier 2"
+    }
+   ],
+   "out_of_scope": []
+  }
+ },
+ {
+  "id": "a80f638a-58a5-4f1c-a427-9d944cabd51a",
+  "name": "ADAC Vulnerability Disclosure Program",
+  "company_handle": "adac",
+  "handle": "adacvulnerabilitydisclosureprogram",
+  "url": "https://www.intigriti.com/programs/adac/adacvulnerabilitydisclosureprogram/detail",
+  "status": "open",
+  "confidentiality_level": "public",
+  "tacRequired": false,
+  "twoFactorRequired": false,
+  "min_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "targets": {
+   "in_scope": [
+    {
+     "type": "url",
+     "endpoint": "all",
+     "description": "The scope of this Vulnerability Disclosure Program includes all digital services of ADAC e.V., ADAC SE, and ADAC Stiftung, including their majority-owned subsidiaries and affiliated companies. Third-party systems and services that are not majority-owned or operated by ADAC are excluded unless explicitly listed as in scope. \n\n**The following third parties are definied out of scope:**\n* Allianz\n* Bank 11\n* Solaris\n* meinauto.de\n* ADAC Fahrsicherheitszentren\n* ADAC Regionalclubs\n\n\n**Assets Covered by the Private Bug Bounty Program**\nThe following assets are covered by ADAC's private Bug Bounty Program. Vulnerabilities affecting these assets should preferably be reported through the Bug Bounty Program.\n* ahp.adac.de\n* login.adac.de\n* https://www.adac.de/mein-adac\n* https://www.adac.de/mein-adac/meine-persoenlichen-daten/notfallpass/infoseite/\n* https://www.adac.de/services/pannenhilfe/pannenhilfe-online\n* autovermietung.adac.de\n* pincamp.com\n* sndpartner.adac.de\n* schluessel.adac.de\n* https://play.google.com/store/apps/details?id=de.adac.mobile.pannenhilfe&hl=de&pli=1\n* https://apps.apple.com/de/app/adac-pannenhilfe/id406968474\n* bewerbung.adac.de\n* mft.adac.de\n* myit.adac.de\n* www.adac-intranet.de\n* https://portal.stiftung.adac.de/de/user/login\n* adac.de\n* *.adac.de\n* *.adac-motorsport.de\n* adac-ehrenamt.de\n\nNote: Vulnerabilities affecting any of the above assets should be submitted through the dedicated ADAC Private Bug Bounty Program and not through this Vulnerability Disclosure Program.",
+     "impact": "No Bounty"
+    },
+    {
+     "type": "iprange",
+     "endpoint": "193.30.38.0/24",
+     "description": null,
+     "impact": "No Bounty"
+    },
+    {
+     "type": "iprange",
+     "endpoint": "193.30.37.0/24",
+     "description": null,
+     "impact": "No Bounty"
+    }
+   ],
+   "out_of_scope": []
+  }
+ }
+]
