@@ -71,3 +71,4 @@ Alerts (a paid plan, later), agent API keys, contests, one-off missions, languag
 | 2026-12-07 | Import of the live mirror matches a separate count of the same files | 933 open, 616 paying (HackerOne 446/217, Bugcrowd 295/290, Intigriti 142/61, YesWeHack 50/48) |
 | 2026-12-07 | `/api/missions` without a session | 401 |
 | 2026-12-07 | Phone walk at 375×667 through a local proxy: landing → wall → email → wrong code ("4 tries left") → code → work box (unticked) → list → filters → account → untick → delete → wall | all steps pass, no horizontal overflow; the funnel recorded the visit at step 5 |
+| 2026-12-07 | Live at bount.ing: code mail through Resend (eu-west-1), sign-in, list, deletion | the mail landed in a Gmail inbox (Updates tab) within a second; list 200 with a Secure cookie; 401 after deletion; 0 accounts left |
