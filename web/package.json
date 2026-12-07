@@ -1,0 +1,20 @@
+{
+  "name": "bounting-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "nuxt": "4.6.4"
+  },
+  "overrides": {
+    "vite": "8.3.8"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0"
+  }
+}

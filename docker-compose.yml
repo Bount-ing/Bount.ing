@@ -1,4 +1,6 @@
-# Local development: PostgreSQL and the API. Sign-in codes go to the API log.
+# Local development: PostgreSQL, the API, the web pages and a proxy that routes
+# /api to the API and the rest to the pages, as production does. Site on
+# http://127.0.0.1:8080; sign-in codes go to the API log.
 #   cp .env.example .env   # then set BOUNTING_SECRET (openssl rand -hex 32)
 #   docker compose up --build
 services:
@@ -26,6 +28,22 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  web:
+    build: ./web
+    environment:
+      NUXT_API_BASE: http://api:8091
+    depends_on:
+      - api
+
+  proxy:
+    image: caddy:2-alpine
+    volumes:
+      - ./dev.Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - web
 
 volumes:
   db:

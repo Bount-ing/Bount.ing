@@ -37,7 +37,10 @@ YesWeHack rewards come without a currency in the mirror; they are stored as EUR.
 |---|---|---|
 | `/` landing | counts per source, 5 sample missions, sign-up | same |
 | `/missions` | the sign-in wall | the list: filters (source, pays cash, minimum reward, asset kind, search), sort by reward or newest |
-| `/privacy`, `/leave` | yes | yes; `/leave` deletes the account in one click |
+| `/account` | sign-in link | email, the work box (tick or untick), sign out, delete the account in one click |
+| `/privacy` | yes | yes |
+
+`/leave` redirects to `/account`.
 
 Sign-up, mobile first, one question per screen: email, then the code, then the work box.
 
@@ -67,3 +70,4 @@ Alerts (a paid plan, later), agent API keys, contests, one-off missions, languag
 |---|---|---|
 | 2026-12-07 | Import of the live mirror matches a separate count of the same files | 933 open, 616 paying (HackerOne 446/217, Bugcrowd 295/290, Intigriti 142/61, YesWeHack 50/48) |
 | 2026-12-07 | `/api/missions` without a session | 401 |
+| 2026-12-07 | Phone walk at 375×667 through a local proxy: landing → wall → email → wrong code ("4 tries left") → code → work box (unticked) → list → filters → account → untick → delete → wall | all steps pass, no horizontal overflow; the funnel recorded the visit at step 5 |
