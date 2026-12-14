@@ -46,6 +46,32 @@ type Mission struct {
 	ClosesAt   *time.Time `json:"closes_at,omitempty"`
 	ScopeCount int        `json:"scope_count"`
 	AssetTypes []string   `json:"asset_types"`
+	Policy
+}
+
+// Who decides that the work on a mission is good.
+const (
+	CheckedByMachine = "machine" // a test, a proof checker, a leaderboard
+	CheckedBySource  = "source"  // the platform's own triage
+	CheckedByPoster  = "poster"
+)
+
+// What a source says about work done by an AI agent.
+const (
+	AgentsAllowed              = "allowed"                // may do the work and deliver it alone
+	AgentsHumanReview          = "human_review"           // a person checks the result before delivery
+	AgentsHumanReviewDisclosed = "human_review_disclosed" // the same, and the delivery says how AI was used
+	AgentsForbidden            = "forbidden"
+	AgentsNotStated            = "not_stated"
+)
+
+// Policy is who checks the work of a mission and what its source says about
+// agents, with the text that says it and the day that text was read.
+type Policy struct {
+	CheckedBy       string `json:"checked_by"`
+	Agents          string `json:"agents"`
+	AgentsSourceURL string `json:"agents_source_url,omitempty"`
+	AgentsReadAt    string `json:"agents_read_at,omitempty"` // YYYY-MM-DD
 }
 
 // Source is one place missions are read from.
@@ -53,7 +79,10 @@ type Source struct {
 	Name  string // stable key stored with each mission
 	Label string // shown to people
 	File  string // file name under the mirror
-	parse func([]byte) ([]Mission, error)
+	// Policy applies to every mission of the source: each platform states its
+	// rule on AI once, in its code of conduct, for all its programs.
+	Policy Policy
+	parse  func([]byte) ([]Mission, error)
 }
 
 // All lists the sources the importer reads, in display order.
@@ -62,11 +91,19 @@ type Source struct {
 // republishing), Cantina (robots.txt disallows its API). Code4rena and Sherlock
 // publish contest feeds; they are not read yet.
 var All = []Source{
-	{Name: "hackerone", Label: "HackerOne", File: "hackerone_data.json", parse: parseHackerOne},
-	{Name: "bugcrowd", Label: "Bugcrowd", File: "bugcrowd_data.json", parse: parseBugcrowd},
-	{Name: "intigriti", Label: "Intigriti", File: "intigriti_data.json", parse: parseIntigriti},
-	{Name: "yeswehack", Label: "YesWeHack", File: "yeswehack_data.json", parse: parseYesWeHack},
+	{Name: "hackerone", Label: "HackerOne", File: "hackerone_data.json", parse: parseHackerOne,
+		Policy: Policy{CheckedBySource, AgentsHumanReview, "https://www.hackerone.com/policies/code-of-conduct", policyRead}},
+	{Name: "bugcrowd", Label: "Bugcrowd", File: "bugcrowd_data.json", parse: parseBugcrowd,
+		Policy: Policy{CheckedBySource, AgentsHumanReview, "https://www.bugcrowd.com/resources/hacker-resources/code-of-conduct/", policyRead}},
+	{Name: "intigriti", Label: "Intigriti", File: "intigriti_data.json", parse: parseIntigriti,
+		Policy: Policy{CheckedBySource, AgentsHumanReviewDisclosed, "https://kb.intigriti.com/en/articles/5247238-community-code-of-conduct", policyRead}},
+	{Name: "yeswehack", Label: "YesWeHack", File: "yeswehack_data.json", parse: parseYesWeHack,
+		Policy: Policy{CheckedBySource, AgentsHumanReview, "https://helpcenter.yeswehack.io/code-of-conduct", policyRead}},
 }
+
+// policyRead is the day the four codes of conduct were last read. None of
+// them accepts work delivered by an agent alone.
+const policyRead = "2026-12-14"
 
 // Fetcher downloads source files.
 type Fetcher struct {
@@ -112,6 +149,13 @@ func (s Source) Parse(body []byte) ([]Mission, error) {
 	}
 	for i := range ms {
 		ms[i].Source = s.Name
+		ms[i].Policy = s.Policy
+		if ms[i].CheckedBy == "" {
+			ms[i].CheckedBy = CheckedBySource
+		}
+		if ms[i].Agents == "" {
+			ms[i].Agents = AgentsNotStated
+		}
 		if ms[i].Kind == "" {
 			ms[i].Kind = KindStandingProgram
 		}

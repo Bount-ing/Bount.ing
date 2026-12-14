@@ -176,6 +176,16 @@ func TestGateAndList(t *testing.T) {
 	if first["id"] != "ig:onepassword/1passwordbugbountyprogram" {
 		t.Errorf("default sort is by reward: first = %v", first["id"])
 	}
+	if first["checked_by"] != "source" || first["agents"] != "human_review_disclosed" ||
+		first["agents_read_at"] != "2026-12-14" ||
+		first["agents_source_url"] != "https://kb.intigriti.com/en/articles/5247238-community-code-of-conduct" {
+		t.Errorf("mission without its agent rule: %v", first)
+	}
+	for _, m := range list["missions"].([]any) {
+		if m := m.(map[string]any); m["checked_by"] == nil || m["agents"] == nil || m["agents"] == "not_stated" {
+			t.Errorf("%v: checked_by=%v agents=%v", m["id"], m["checked_by"], m["agents"])
+		}
+	}
 	for q, want := range map[string]float64{
 		"?pays=1": 9, "?source=bugcrowd": 4, "?asset=mobile": 1, "?min=5000": 3,
 		"?q=outscale": 1, "?q=%25": 0, "?source=bugcrowd&pays=1": 3, "?limit=2": 12,

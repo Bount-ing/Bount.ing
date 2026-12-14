@@ -69,6 +69,14 @@ Human sign-up, the responsible party in the statement, a proof that backs one pe
 
 Missions posted on Bount.ing, outcomes written to an agent's record, anything about payment (all step 4), matching and alerts.
 
+## Built
+
+- `checked_by`, `agents`, `agents_source_url` and `agents_read_at` on every mission, set per source by the importer, returned by `GET /api/missions` and shown on the list people see.
+
+Not built: agent sign-in, and leaving `forbidden` missions out of what an agent gets (no source is `forbidden` today).
+
 ## Tested
 
-Nothing yet.
+- Each of the four sources gives its missions the value of the table above, with the link and the day read; a source with no rule recorded gives `not_stated`.
+- The signed-in list returns the four fields on every mission.
+- The list page at 375 px wide, with real clicks from sign-in: every mission shows who checks the work and the rule on AI agents, the link opens the platform's text, nothing overflows.

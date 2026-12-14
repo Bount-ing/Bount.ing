@@ -101,6 +101,10 @@ const assets = ['web', 'api', 'mobile', 'source', 'hardware', 'other']
           <span>{{ m.scope_count }} {{ m.scope_count === 1 ? 'target' : 'targets' }}</span>
           <span v-for="a in m.asset_types" :key="a" class="chip">{{ a }}</span>
         </div>
+        <p class="m-rule">
+          {{ checkedBy(m) }}. {{ agentRule(m) }}<template v-if="m.agents_source_url">
+            (<a :href="m.agents_source_url" rel="noopener" target="_blank">its rule</a><template v-if="m.agents_read_at">, read {{ m.agents_read_at }}</template>)</template>.
+        </p>
       </li>
     </ul>
     <p v-else-if="data" class="muted">Nothing matches. Loosen a filter.</p>
