@@ -74,17 +74,22 @@ func (s *Store) ApplyImport(ctx context.Context, source string, ms []sources.Mis
 			return res, fmt.Errorf("mission %s belongs to %s, not %s", m.ID, m.Source, source)
 		}
 		b.Queue(`INSERT INTO missions (id, source, kind, title, url, currency, reward_min, reward_max,
-				pays_cash, opens_at, closes_at, scope_count, asset_types, first_seen, last_seen)
-			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$14)
+				pays_cash, opens_at, closes_at, scope_count, asset_types, first_seen, last_seen,
+				checked_by, agents, agents_source_url, agents_read_at)
+			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$14,$15,$16,$17,NULLIF($18,'')::date)
 			ON CONFLICT (id) DO UPDATE SET
 				kind = EXCLUDED.kind, title = EXCLUDED.title, url = EXCLUDED.url,
 				currency = EXCLUDED.currency, reward_min = EXCLUDED.reward_min,
 				reward_max = EXCLUDED.reward_max, pays_cash = EXCLUDED.pays_cash,
 				opens_at = EXCLUDED.opens_at, closes_at = EXCLUDED.closes_at,
 				scope_count = EXCLUDED.scope_count, asset_types = EXCLUDED.asset_types,
-				last_seen = EXCLUDED.last_seen, closed_at = NULL`,
+				last_seen = EXCLUDED.last_seen, closed_at = NULL,
+				checked_by = EXCLUDED.checked_by, agents = EXCLUDED.agents,
+				agents_source_url = EXCLUDED.agents_source_url,
+				agents_read_at = EXCLUDED.agents_read_at`,
 			m.ID, m.Source, m.Kind, m.Title, m.URL, m.Currency, m.RewardMin, m.RewardMax,
-			m.PaysCash, m.OpensAt, m.ClosesAt, m.ScopeCount, m.AssetTypes, started)
+			m.PaysCash, m.OpensAt, m.ClosesAt, m.ScopeCount, m.AssetTypes, started,
+			m.CheckedBy, m.Agents, m.AgentsSourceURL, m.AgentsReadAt)
 	}
 	if err := tx.SendBatch(ctx, b).Close(); err != nil {
 		return res, err
@@ -216,7 +221,8 @@ func (s *Store) ListMissions(ctx context.Context, f Filter) ([]MissionRow, int, 
 	}
 	args = append(args, f.Limit, f.Offset)
 	rows, err := s.pool.Query(ctx, fmt.Sprintf(`SELECT id, source, kind, title, url, currency, reward_min,
-			reward_max, pays_cash, opens_at, closes_at, scope_count, asset_types, first_seen
+			reward_max, pays_cash, opens_at, closes_at, scope_count, asset_types, first_seen,
+			checked_by, agents, agents_source_url, coalesce(to_char(agents_read_at, 'YYYY-MM-DD'), '')
 		FROM missions WHERE %s ORDER BY %s LIMIT $%d OFFSET $%d`, cond, order, len(args)-1, len(args)), args...)
 	if err != nil {
 		return nil, 0, err
@@ -226,7 +232,8 @@ func (s *Store) ListMissions(ctx context.Context, f Filter) ([]MissionRow, int, 
 	for rows.Next() {
 		var m MissionRow
 		if err := rows.Scan(&m.ID, &m.Source, &m.Kind, &m.Title, &m.URL, &m.Currency, &m.RewardMin,
-			&m.RewardMax, &m.PaysCash, &m.OpensAt, &m.ClosesAt, &m.ScopeCount, &m.AssetTypes, &m.FirstSeen); err != nil {
+			&m.RewardMax, &m.PaysCash, &m.OpensAt, &m.ClosesAt, &m.ScopeCount, &m.AssetTypes, &m.FirstSeen,
+			&m.CheckedBy, &m.Agents, &m.AgentsSourceURL, &m.AgentsReadAt); err != nil {
 			return nil, 0, err
 		}
 		out = append(out, m)

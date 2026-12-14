@@ -86,6 +86,8 @@ h2 { font-size: 1.15rem; margin: 0 0 0.7rem; }
 .m-reward { font-weight: 700; color: var(--accent-ink); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
 .m-reward.unpaid { color: var(--ink-soft); font-weight: 500; font-size: 0.85rem; }
 .m-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.8rem; color: var(--ink-soft); }
+.m-rule { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.m-rule a { color: inherit; }
 .chip { background: var(--accent-soft); color: var(--accent-ink); border-radius: 999px; padding: 0.05rem 0.55rem; }
 @media (max-width: 30rem) {
   .mission { grid-template-columns: 1fr; }

@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -112,6 +113,38 @@ func TestYesWeHack(t *testing.T) {
 	}
 	if !reflect.DeepEqual(m.AssetTypes, []string{"api", "web"}) {
 		t.Errorf("outscale kinds: %v", m.AssetTypes)
+	}
+}
+
+// Every mission carries who checks the work and what its source says about
+// agents; none of the four sources lets an agent deliver alone.
+func TestPolicy(t *testing.T) {
+	want := map[string]string{
+		"hackerone": AgentsHumanReview, "bugcrowd": AgentsHumanReview,
+		"intigriti": AgentsHumanReviewDisclosed, "yeswehack": AgentsHumanReview,
+	}
+	if len(All) != len(want) {
+		t.Fatalf("%d sources, %d policies expected", len(All), len(want))
+	}
+	for _, s := range All {
+		ms := load(t, s)
+		if len(ms) == 0 {
+			t.Fatalf("%s: no missions in the fixture", s.Name)
+		}
+		for _, m := range ms {
+			if m.CheckedBy != CheckedBySource || m.Agents != want[s.Name] {
+				t.Errorf("%s: checked_by=%q agents=%q", m.ID, m.CheckedBy, m.Agents)
+			}
+			if !strings.HasPrefix(m.AgentsSourceURL, "https://") || m.AgentsReadAt != "2026-12-14" {
+				t.Errorf("%s: a stated rule needs its text and the day it was read: %+v", m.ID, m.Policy)
+			}
+		}
+	}
+	// A source with no rule recorded says so instead of saying nothing.
+	bare := Source{Name: "x", parse: func([]byte) ([]Mission, error) { return []Mission{{ID: "x:1"}}, nil }}
+	ms, err := bare.Parse(nil)
+	if err != nil || ms[0].Agents != AgentsNotStated || ms[0].CheckedBy != CheckedBySource {
+		t.Errorf("source without a policy: %+v %v", ms, err)
 	}
 }
 
