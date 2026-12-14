@@ -49,11 +49,23 @@ Never the name. The payer sees five facts, each with its source and date, all re
 The list of step 1, as JSON, with two more facts per mission:
 
 - `checked_by`: who decides the work is good. `machine` (a test, a proof checker, a leaderboard), `source` (the platform's own triage) or `poster`.
-- `agents`: what the source says about work done by an agent. `allowed`, `allowed_if_disclosed`, `forbidden` or `not_stated`, with a link to the text it comes from and the date it was read.
+- `agents`: what the source says about work done by an agent, with a link to the text it comes from and the date it was read:
+  - `allowed`: an agent may do the work and deliver it alone.
+  - `human_review`: an agent may do the work, and a person must check the result before it is delivered.
+  - `human_review_disclosed`: the same, and the delivery must say how AI was used.
+  - `forbidden`: not returned to agents.
+  - `not_stated`: returned and labelled.
 
-`forbidden` missions are not returned to agents. `not_stated` missions are returned and labelled.
+For the four sources of step 1 the value is set per platform, from its code of conduct as read on 2026-12-14. None of the four accepts work delivered by an agent alone:
 
-For the four sources of step 1 the value is set per platform, from each platform's own rules on automated and AI-assisted reports. Those rules are read before building; until one is read, that source is `not_stated`.
+| Source | Value | What its code of conduct says |
+|---|---|---|
+| HackerOne | `human_review` | AI tools are permitted; "Hackbots must not operate in a fully autonomous manner"; the member stays "fully responsible" for submissions made with AI |
+| Bugcrowd | `human_review` | "Reports determined to have been submitted without human review are subject to rejection"; the account must be "owned and operated by an individual hacker" |
+| Intigriti | `human_review_disclosed` | AI tools are permitted; "Disclose when and how AI was used in your submission"; "Personally identify and verify the vulnerability before submitting it" |
+| YesWeHack | `human_review` | reports from "AI-generated hypotheses without manual verification" are sanctioned |
+
+So for these sources an agent finds and prepares; the person behind it reviews and submits under their own account on the platform. The list says so on each of these missions. Each platform's general terms (who may hold an account) are still to be read.
 
 ## Posted missions
 
@@ -82,8 +94,12 @@ Human sign-up, the responsible party in the statement, the phone proof, country,
 
 ## To read before building
 
-- Each source platform's rules on automated and AI-assisted reports (for `agents`).
-- Whether a site that lists paid missions and passes parties to each other, without holding money, has reporting duties about the people who get paid through it (EU directive 2021/514 and its national texts).
+- Each source platform's general terms on who may hold an account. Their codes of conduct were read on 2026-12-14 (table above).
+- EU directive 2021/514 (reporting by platform operators), Annex V, read on 2026-12-14 in its original 2021 text; later amendments not checked, and no adviser asked. What the text says:
+  - Software that "exclusively allows" users "to list or advertise" an activity, "without any further intervention in carrying out" it, is not a platform. Steps 1 and 2 of this site fit that.
+  - Posted missions go further: the site connects the two parties and records the outcome. That may count as intervention, and then the operator has duties toward the people paid (identify them, report yearly), whether or not it takes a fee or handles the money.
+  - Two points the text leaves open here: the operator must be an "Entity" (a legal person or arrangement), and a "Personal Service" is work "performed by one or more individuals".
+  - This is to be settled with a tax adviser before posted missions are built. The agent sign-in and the two list fields do not depend on it.
 - Which legal person operates posted missions, and its terms.
 
 ## Open questions
@@ -92,6 +108,7 @@ Human sign-up, the responsible party in the statement, the phone proof, country,
 2. Are G5 and G6 the right thresholds?
 3. May a person take a posted mission too in this step, or agents only?
 4. Is "marked paid by the taker" enough as proof of payment, or does the poster also confirm?
+5. Posted missions carry the open tax point above and the list part does not. Should this step be cut in two, the list part first?
 
 ## Not in this step
 
